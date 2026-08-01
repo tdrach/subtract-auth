@@ -1,0 +1,27 @@
+<!-- Supabase → Auth → Email Templates → "Confirm signup"
+     Suggested subject:  Confirm your email — APP_NAME
+     Before pasting: find-and-replace APP_NAME; adjust the one-line pitch and
+     restyle the logo block to the product's mark.
+     Link shape is the contract /auth/confirm expects:
+       {{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=email -->
+<div style="margin:0;padding:32px 16px;background:#f7f7f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+  <div style="max-width:440px;margin:0 auto;background:#ffffff;border:1px solid #e8e8e4;border-radius:12px;padding:36px 32px;">
+    <div style="width:44px;height:44px;background:#191918;border-radius:8px;color:#ffffff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;text-align:center;">
+      S
+    </div>
+    <h1 style="margin:24px 0 8px;font-size:19px;line-height:1.3;color:#191918;">Welcome to APP_NAME</h1>
+    <p style="margin:0 0 24px;font-size:14px;line-height:1.55;color:#8d8a86;">
+      Confirm {{ .Email }} to get started.
+    </p>
+    <a href="{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=email"
+       style="display:inline-block;background:#191918;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;padding:11px 22px;border-radius:8px;">
+      Confirm email
+    </a>
+    <p style="margin:28px 0 0;font-size:12px;line-height:1.55;color:#8d8a86;">
+      Didn't create an APP_NAME account? Ignore this email and nothing happens.
+    </p>
+  </div>
+  <p style="max-width:440px;margin:16px auto 0;font-size:11px;color:#b9b7b2;text-align:center;">
+    APP_NAME · subtract.design
+  </p>
+</div>
