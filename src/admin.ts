@@ -6,12 +6,12 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js'
  * components. Unlike the anon clients this THROWS when unconfigured: code
  * that reaches for the admin client has no meaningful no-auth mode.
  *
- * Reads the unprefixed SUPABASE_URL on purpose (vs NEXT_PUBLIC_SUPABASE_URL
- * for the anon clients) so the public pair can be absent without breaking the
- * admin path, and vice versa.
+ * Prefers the unprefixed SUPABASE_URL (vs NEXT_PUBLIC_SUPABASE_URL for the
+ * anon clients) so the public pair can be absent without breaking the admin
+ * path — but falls back to the public URL, which is the same non-secret value.
  */
 export function getAdminSupabase(): SupabaseClient {
-  const url = process.env.SUPABASE_URL
+  const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY
 
   if (!url || !key) {

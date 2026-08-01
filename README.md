@@ -44,8 +44,14 @@ SUPABASE_SERVICE_ROLE_KEY=
 Three files, all thin re-exports:
 
 ```ts
-// src/middleware.ts — refreshes the session cookie; does NOT gate routes
-export { updateSession as middleware, AUTH_MIDDLEWARE_CONFIG as config } from '@subtract/auth/middleware'
+// src/middleware.ts — refreshes the session cookie; does NOT gate routes.
+// The `config` must be defined inline: Next.js statically parses it and
+// can't follow a re-export.
+export { updateSession as middleware } from '@subtract/auth/middleware'
+
+export const config = {
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|woff2?|wasm)$).*)'],
+}
 ```
 
 ```ts

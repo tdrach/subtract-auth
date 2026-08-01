@@ -6,8 +6,13 @@
 // Components (`if (!(await getServerUser())) redirect('/login')`), which keeps
 // public/protected knowledge next to the page it protects.
 //
-// App wiring (src/middleware.ts):
-//   export { updateSession as middleware, AUTH_MIDDLEWARE_CONFIG as config } from '@subtract/auth/middleware'
+// App wiring (src/middleware.ts) — NOTE: Next.js requires the `config` export
+// to be statically analyzable, so it CANNOT be re-exported from this package;
+// copy the matcher below into the app's middleware file:
+//   export { updateSession as middleware } from '@subtract/auth/middleware'
+//   export const config = {
+//     matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|woff2?|wasm)$).*)'],
+//   }
 
 import { NextResponse, type NextRequest } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
@@ -35,7 +40,10 @@ export async function updateSession(request: NextRequest) {
   return response
 }
 
-/** Skip static assets; run everywhere else. */
-export const AUTH_MIDDLEWARE_CONFIG = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|woff2?|wasm)$).*)'],
-}
+/**
+ * Reference matcher (skip static assets; run everywhere else). Next.js cannot
+ * read a re-exported `config`, so copy this into the app's middleware.ts
+ * rather than importing it — kept here as the canonical value.
+ */
+export const AUTH_MIDDLEWARE_MATCHER =
+  '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|woff2?|wasm)$).*)'
