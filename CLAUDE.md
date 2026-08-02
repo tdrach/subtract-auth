@@ -21,4 +21,7 @@ full architecture; rules for working in this repo:
     `@supabase/ssr` — it looks redundant and is not.
   - Anon clients degrade to no-auth mode (`null` / `supabaseConfigured ===
     false`); only the admin client throws.
+  - `NEXT_PUBLIC_AUTH_COOKIE_DOMAIN` (see src/cookie-options.ts) must stay
+    optional and default to host-only cookies — products with isolated user
+    pools (e.g. flatland) rely on NOT sharing their session across subdomains.
 - `npm run typecheck` must pass before pushing.

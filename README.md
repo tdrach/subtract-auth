@@ -5,9 +5,24 @@ from Flatland's auth layer). No passwords, no third-party auth provider: users
 enter an email, click a one-time link, and land signed in. Sessions live in
 cookies via `@supabase/ssr`; server components gate pages per-route.
 
-**Shared code, not shared accounts.** Each product points this package at its
-own Supabase project via env vars. If products should someday share one login,
-point them at a single Supabase project — the code doesn't change.
+**Shared code; shared accounts are opt-in.** Each product points this package
+at a Supabase project via env vars. Products that share one project share one
+account pool ("a Subtract account"); products with their own project keep an
+isolated user base. Both consume the identical package.
+
+**Shared session across subdomains ("sign in with Subtract"):** products that
+share a Supabase project *and* live under one parent domain can also share the
+session cookie — sign in once on any of them, signed in on all. Set:
+
+```bash
+NEXT_PUBLIC_AUTH_COOKIE_DOMAIN=.subtract.design
+```
+
+Rules: set it only in production (secure cookies + a domain don't work on
+http://localhost), only on apps pointing at the shared project, and never on a
+product that should keep its sessions isolated (leave it unset → host-only
+cookie). A parent-domain cookie is readable by every subdomain, so the domain
+must host exclusively first-party apps.
 
 Like `@subtract/ds`, this package ships TypeScript **source** and is installed
 straight from GitHub. Consumers transpile it.

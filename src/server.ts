@@ -5,6 +5,7 @@
 import { createServerClient } from '@supabase/ssr'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
+import { sharedCookieOptions } from './cookie-options'
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL
 const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -15,6 +16,7 @@ export async function getServerSupabase(): Promise<SupabaseClient | null> {
   if (!supabaseConfigured) return null
   const cookieStore = await cookies()
   return createServerClient(url!, anon!, {
+    ...sharedCookieOptions(),
     cookies: {
       getAll() { return cookieStore.getAll() },
       setAll(toSet) {
