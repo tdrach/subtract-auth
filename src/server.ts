@@ -8,7 +8,9 @@ import { cookies } from 'next/headers'
 import { sharedCookieOptions } from './cookie-options'
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+// Publishable key preferred; legacy anon JWT accepted (see client.ts).
+const anon = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
 export const supabaseConfigured = Boolean(url && anon)
 

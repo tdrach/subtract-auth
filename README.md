@@ -45,13 +45,15 @@ transpilePackages: ['@subtract/auth'],
 `src/admin.ts`):
 
 ```bash
-# Public — safe to expose; absent = the app runs in no-auth mode
+# Public — safe to expose; absent = the app runs in no-auth mode.
+# New-style publishable key (sb_publishable_...); legacy NEXT_PUBLIC_SUPABASE_ANON_KEY also accepted.
 NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 
-# Server-only — service role, bypasses RLS. Only if the app uses the admin client.
+# Server-only — bypasses RLS. Only if the app uses the admin client.
+# New-style secret key (sb_secret_...); legacy SUPABASE_SERVICE_ROLE_KEY also accepted.
 SUPABASE_URL=
-SUPABASE_SERVICE_ROLE_KEY=
+SUPABASE_SECRET_KEY=
 ```
 
 ## Wire into an app

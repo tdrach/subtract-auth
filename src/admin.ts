@@ -12,11 +12,13 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js'
  */
 export function getAdminSupabase(): SupabaseClient {
   const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+  // New-style secret key (sb_secret_...) preferred; legacy service_role JWT
+  // still accepted (Supabase deprecates it end of 2026).
+  const key = process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY
 
   if (!url || !key) {
     throw new Error(
-      'Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY environment variables. ' +
+      'Missing SUPABASE_URL or SUPABASE_SECRET_KEY environment variables. ' +
       'Copy .env.example to .env.local and fill in your Supabase credentials.',
     )
   }
